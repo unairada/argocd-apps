@@ -5,7 +5,7 @@ resources:
   - k8s-manifests/global-ca.yaml
 helmCharts:
   - name: cert-manager
-    repo: oci://quay.io/jetstack/charts/cert-manager:v1.22.0
+    repo: oci://quay.io/jetstack/charts/
     version: v1.22.0
     releaseName: cert-manager
     namespace: cert-manager
