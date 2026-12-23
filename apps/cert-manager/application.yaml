@@ -8,10 +8,10 @@ metadata:
 spec:
   project: default
 
-source:
-  repoURL: https://github.com/unairada/argocd-apps
-  targetRevision: main
-  path: ./app-manifests/cert-manager
+  source:
+    repoURL: https://github.com/unairada/argocd-apps
+    targetRevision: main
+    path: ./app-manifests/cert-manager
   destination:
     server: https://kubernetes.default.svc
     namespace: cert-manager
