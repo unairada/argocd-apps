@@ -1,17 +1,17 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: postgresql-dev
-  namespace: argocd
+  name: cert-manager
+  namespace: argocd-system
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   project: default
 
 source:
-  repoURL:
+  repoURL: https://github.com/unairada/argocd-apps
   targetRevision: main
-  path: demo-apps/postgresql-gitops/dev
+  path: ./apps/cert-manager
   destination:
     server: https://kubernetes.default.svc
     namespace: cert-manager
