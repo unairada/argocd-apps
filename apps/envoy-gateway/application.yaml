@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: envoy-gateway
+  namespace: argocd-system
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/unairada/argocd-apps
+    targetRevision: main
+    path: ./app-manifests/envoy-gateway
+  destination:
+    namespace: gateway-system
+    server: https://kubernetes.default.svc
+  syncPolicy:
+    syncOptions:
+    - CreateNamespace=true
+    - ServerSideApply=true
+    - SkipDryRunOnMissingResource=true # Allow skip dry run on missing resource
+    automated:
+      prune: true
+      selfHeal: true

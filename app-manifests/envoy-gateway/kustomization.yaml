@@ -1,0 +1,17 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: gateway-system
+resources:
+  - k8s-manifests/envoyproxy.yaml
+  - k8s-manifests/gateway.yaml
+  - k8s-manifests/gatewayclass.yaml
+  - k8s-manifests/httproute-80.yaml
+  - k8s-manifests/wildcard-certificate.yaml
+helmCharts:
+  - name: gateway-helm
+    repo: oci://docker.io/envoyproxy/
+    version: v1.10.0
+    releaseName: eg
+    namespace: gateway-system
+    includeCRDs: true
+    valuesFile: chart-values/values.yaml

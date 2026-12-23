@@ -9,5 +9,4 @@ helmCharts:
     version: v1.22.0
     releaseName: cert-manager
     namespace: cert-manager
-    includeCRDs: true
     valuesFile: chart-values/values.yaml
