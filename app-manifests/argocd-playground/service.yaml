@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: playground
+  name: playground
+spec:
+  ports:
+  - name: 8084-80
+    port: 8084
+    protocol: TCP
+    targetPort: 80
+  selector:
+    app: playground
+  type: ClusterIP
+status:
+  loadBalancer: {}

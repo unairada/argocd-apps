@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: playground
+  name: playground
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: playground
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: playground
+    spec:
+      containers:
+      - image: nginx
+        name: nginx
+        ports:
+        - containerPort: 80
+        resources: {}
+        env:
+        - name: TESTARGOCD
+          valueFrom:
+            configMapKeyRef:
+              key: testargocd
+              name: playground
+        volumeMounts:
+        - mountPath: /tmp/
+          name: playground-volume
+      volumes:
+      - name: playground-volume
+        configMap:
+          name: playground
+status: {}
