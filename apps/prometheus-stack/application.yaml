@@ -13,6 +13,9 @@ spec:
     namespace: monitoring
     server: https://kubernetes.default.svc
   syncPolicy:
+    managedNamespaceMetadata:
+      labels: # The labels to set on the application namespace
+        kind.localhost/https: 'true'
     syncOptions:
     - CreateNamespace=true
     - ServerSideApply=true
